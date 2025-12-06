@@ -1,0 +1,92 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import Sidebar from "../Componets/Sidebar";
+
+const Home = () => {
+  const stats = [
+    { title: "Total Employees", value: 120, bg: "bg-blue-600" },
+    { title: "Active Employees", value: 98, bg: "bg-green-600" },
+    { title: "On Leave", value: 12, bg: "bg-yellow-600" },
+    { title: "Pending Tasks", value: 35, bg: "bg-red-600" },
+  ];
+
+  const recentEmployees = [
+    { name: "Amit Sharma", role: "Frontend Developer" },
+    { name: "Neha Singh", role: "HR Manager" },
+    { name: "Rahul Patil", role: "Backend Developer" },
+    { name: "Kavita Jain", role: "Accountant" },
+  ];
+
+  return (
+
+    <div className="grid grid-cols-[250px_1fr] min-h-screen bg-gray-100">
+      <div className=" grid grid-cols-1">
+        <Sidebar />
+      </div>
+
+      <div className="w-full p-6">
+        {/* <Sidebar/> */}
+        {/* Title */}
+        <Link to="/">
+          <h1 className="text-3xl font-semibold mb-6">Employee Management Dashboard</h1>
+        </Link>
+
+
+        {/* Stat Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {stats.map((item) => (
+            <div
+              key={item.title}
+              className={`${item.bg} text-white p-6 rounded-xl shadow-md hover:scale-105 transition-transform duration-200`}
+            >
+              <h2 className="text-lg">{item.title}</h2>
+              <h1 className="text-3xl font-bold mt-2">{item.value}</h1>
+            </div>
+          ))}
+        </div>
+
+        {/* Recent Employees */}
+        <div className="mt-10 bg-white shadow-lg rounded-xl p-6">
+          <h2 className="text-2xl font-semibold mb-4">Recent Employees</h2>
+
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="bg-gray-100 text-left">
+                <th className="p-3">Name</th>
+                <th className="p-3">Role</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {recentEmployees.map((emp, i) => (
+                <tr key={i} className="border-b hover:bg-gray-50">
+                  <td className="p-3">{emp.name}</td>
+                  <td className="p-3 text-gray-600">{emp.role}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Task Summary */}
+        {/* <div className="mt-10 bg-blue-50 rounded-xl p-6 shadow-inner">
+          <h2 className="text-2xl font-semibold mb-4">Task Summary</h2>
+
+          <ul className="space-y-3">
+            <li className="p-3 bg-white rounded-lg shadow hover:scale-105 transition">
+              ✔ 25 Tasks Completed Today
+            </li>
+            <li className="p-3 bg-white rounded-lg shadow hover:scale-105 transition">
+              ⏳ 10 Tasks In Progress
+            </li>
+            <li className="p-3 bg-white rounded-lg shadow hover:scale-105 transition">
+              ❌ 5 Tasks Pending Review
+            </li>
+          </ul>
+        </div> */}
+      </div>
+    </div>
+  );
+};
+
+export default Home;

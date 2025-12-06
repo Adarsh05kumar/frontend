@@ -1,0 +1,192 @@
+// import React, { useEffect, useState } from "react";
+// import { useDispatch, useSelector } from "react-redux";
+// // import { fetchEmployees, deleteEmployee } from "../SliceComponent/employeeSlice";
+// import { useNavigate } from "react-router-dom";
+// import { Link } from "react-router-dom";
+// import { FaEye } from "react-icons/fa6";
+// import { ApiFetchFun } from "../SliceComponent/ApiFetch"
+// import axios from "axios";
+// const EmployeeList = () => {
+//   // const dispatch = useDispatch();
+//   const navigate = useNavigate();
+
+
+
+//   const dispatch = useDispatch();
+
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       const res = await axios.get("http://localhost:5000/find");
+//       dispatch(ApiFetchFun(res.data));
+//     };
+
+//     fetchData();
+//   }, [dispatch]);
+
+
+
+
+
+//   // const { list, loading } = useSelector((state) => state.employees);
+//   const data = useSelector((state) => state.ApidataFetch.Api);
+//   const [loading, setLoading] = useState(true)
+//   const [sort, setSort] = useState("");
+//   const [search, setSearch] = useState("");
+
+
+
+
+
+
+//   // FETCH DATA
+//   // useEffect(() => {
+//   //   dispatch(fetchEmployees());
+//   // }, [dispatch]);
+
+//   // SEARCH FILTER
+//   const filteredData = data.filter((item) => {
+//     const searchLower = search.toLowerCase();
+
+//     return (
+//       item.name?.toLowerCase().includes(searchLower) ||
+//       String(item.id).toLowerCase().includes(searchLower) ||
+//       String(item.joiningDate).toLowerCase().includes(searchLower) ||
+//       String(item.salary).toLowerCase().includes(searchLower)
+//     );
+//   });
+
+//   // SORTING FUNCTION
+//   const sortOrderHandle = () => {
+//     let filtered = [...filteredData];
+
+//     // HR Filter
+//     if (sort === "hr") {
+//       filtered = filtered.filter(
+//         (item) => item.department?.toLowerCase() === "hr"
+//       );
+//     }
+
+//     // A → Z Name
+//     if (sort === "az") {
+//       filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+//     }
+
+//     // Z → A Name
+//     if (sort === "za") {
+//       filtered.sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+//     }
+
+//     // Salary Low → High
+//     if (sort === "sal_low") {
+//       filtered.sort((a, b) => Number(a.salary) - Number(b.salary));
+//     }
+
+//     // Salary High → Low
+//     if (sort === "sal_high") {
+//       filtered.sort((a, b) => Number(b.salary) - Number(a.salary));
+//     }
+
+//     return filtered;
+//   };
+
+//   // VIEW HANDLER
+//   const handleView = (_id) => {
+//     navigate(`/S/${_id}`);
+//   };
+
+//   return (
+//     <div className="p-6">
+//       <h1 className="text-3xl font-bold mb-6 text-center">Employee List</h1>
+
+//       <div className="text-3xl font-bold mb-6">
+//         <Link to="/add">←</Link>
+//       </div>
+
+//       {/* SORTING SELECT */}
+//       <div className="mb-4">
+//         <select
+//           onChange={(e) => setSort(e.target.value)}
+//           className="px-4 py-2 border border-gray-300 rounded-lg"
+//         >
+//           <option value="">Sort Employees</option>
+//           <option value="az">Name A → Z</option>
+//           <option value="za">Name Z → A</option>
+//           <option value="sal_low">Salary Low → High</option>
+//           <option value="sal_high">Salary High → Low</option>
+//           <option value="hr">HR Department</option>
+//         </select>
+//       </div>
+
+//       {/* SEARCH BAR */}
+//       <div className="flex justify-center mb-6">
+//         <input
+//           type="text"
+//           placeholder="Search employee details..."
+//           value={search}
+//           onChange={(e) => setSearch(e.target.value)}
+//           className="w-1/2 px-4 py-2 border border-gray-400 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+//         />
+//       </div>
+
+//       {/* LOADING SPINNER */}
+//       {loading && (
+//         <div className="flex justify-center items-center my-10">
+//           <div className="w-12 h-12 border-4 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+//         </div>
+//       )}
+
+//       {/* EMPLOYEE TABLE */}
+//       {!loading && list.length > 0 && (
+//         <div className="overflow-x-auto shadow-lg rounded-lg w-full">
+//           <table className="w-full text-left border-collapse">
+//             <thead>
+//               <tr className="bg-blue-600 text-white">
+//                 <th className="p-3">ID</th>
+//                 <th className="p-3">Name</th>
+//                 <th className="p-3">Email</th>
+//                 <th className="p-3">Phone</th>
+//                 <th className="p-3">Joining Date</th>
+//                 <th className="p-3">Details</th>
+//                 <th className="p-3 text-center">Action</th>
+//               </tr>
+//             </thead>
+
+//             <tbody>
+//               {sortOrderHandle().map((emp) => (
+//                 <tr key={emp.id} className="border-b hover:bg-gray-100 transition">
+//                   <td className="p-3">{emp.id}</td>
+//                   <td className="p-3 font-semibold">{emp.name}</td>
+//                   <td className="p-3">{emp.email}</td>
+//                   <td className="p-3">{emp.phone}</td>
+//                   <td className="p-3">{emp.joiningDate}</td>
+
+//                   <td className="p-3 cursor-pointer text-blue-600">
+//                     <FaEye onClick={() => handleView(emp.id)} />
+//                   </td>
+
+//                   <td className="p-1 text-center">
+//                     <button
+//                       className="bg-red-500 hover:bg-red-600 transition text-white px-3 py-1 rounded"
+//                       onClick={() => dispatch(deleteEmployee(emp.id))}
+//                     >
+//                       Delete
+//                     </button>
+//                   </td>
+//                 </tr>
+//               ))}
+//             </tbody>
+//           </table>
+//         </div>
+//       )}
+
+//       {/* NO DATA */}
+//       {!loading && list.length === 0 && (
+//         <p className="text-center text-gray-600 text-lg mt-6">
+//           No Employee Data Found.
+//         </p>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default EmployeeList;
